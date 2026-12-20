@@ -1,20 +1,15 @@
 # Layout Builder Clipboard
 
-Layout Builder Clipboard lets you copy and paste components on the same
-page or across different pages on your site.
+While redesigning pages in Webspark, I kept recreating the same components
+from scratch. I built this module so I could reuse the design and still
+change the content on each page.
 
-I built this module so I could reuse a design without recreating each
-component from scratch. In Drupal Layout Builder, these components are
-called blocks.
+Drupal calls these components *blocks*. You can copy a block to another
+spot on the same page or paste it on a different page. You can even copy
+a new block before saving the layout.
 
-## What you can do
-
-- Copy a new block before you save the page layout.
-- Paste the same block as many times as you need.
-- Keep the block's content and settings, then edit each copy separately.
-
-**Status** — Experimental. Test the types of blocks you use on a development
-site before using this module on a live site.
+**This module is experimental.** Try it on a development site with the
+types of blocks you use.
 
 [Installation](#installation) · [Troubleshooting](#troubleshooting) · [Developer guide](DEVELOPMENT.md)
 
@@ -37,8 +32,9 @@ again to pick up the changes.
 
 ## What changes when you edit a copy?
 
-If you paste a Quote block and change the speaker's name, the original
-block still shows the first speaker's name.
+Say you're using the same Quote design on two pages. Paste the block on
+the second page, then change the quote and the speaker's name. Save the
+layout. The first page still shows the original quote and speaker.
 
 Both blocks can still use the same image from the media library. Choosing
 a different image in one block only changes that block. Editing the shared
@@ -60,31 +56,37 @@ block library, translated blocks or entire sections.
 
 ## Installation
 
-If you already have the Webspark Toolkit sandbox running, skip to step 3.
-For another Drupal site, use the module's source directory or the ZIP below.
+### In the Webspark Toolkit sandbox
 
-1. Open the Webspark Toolkit folder in your terminal. Run this command
-   to create a ZIP of the most recently committed version of the module.
+The sandbox already links to the module. From the repository root with
+DDEV running, enable it and refresh Drupal's cache.
+
+```sh
+ddev drush en layout_builder_clipboard -y
+ddev drush cr
+```
+
+### On another Drupal site
+
+1. Copy the `layout_builder_clipboard` folder into your site's custom
+   modules directory. If you'd prefer a ZIP, run this command from the
+   Webspark Toolkit repository root. Extract the ZIP into the destination
+   site's custom modules directory.
 
    ```sh
    git archive --format=zip --output=layout_builder_clipboard.zip \
      HEAD:packages/modules layout_builder_clipboard
    ```
 
-2. Extract the ZIP into your site's custom modules directory. In Webspark,
-   the module's info file should be at
-   `docroot/modules/custom/layout_builder_clipboard/layout_builder_clipboard.info.yml`.
-3. On your site, open **Extend**, select **Layout Builder Clipboard**
-   and choose **Install**. In the Toolkit sandbox, you can
-   run these commands from the repository root instead.
+   The ZIP includes the latest committed version. On Webspark, check that
+   the file is at `docroot/modules/custom/layout_builder_clipboard/layout_builder_clipboard.info.yml`.
+2. Open **Extend**, select **Layout Builder Clipboard** and choose **Install**.
 
-   ```sh
-   ddev drush en layout_builder_clipboard -y
-   ddev drush cr
-   ```
+### Check the installation
 
-4. Open a page's **Layout** tab and check that **Copy block** appears in
-   the pencil menu of an inline block.
+Open a page's **Layout** tab. Find an inline block and look for **Copy
+block** in its pencil menu. [Paste a copy](#copy-and-paste-a-block) and
+check that you can edit it independently.
 
 ## Troubleshooting
 

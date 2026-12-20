@@ -1,96 +1,61 @@
-# Managing Custom Dependencies and Patches
+# Site dependencies and patches
 
-> 📖 This document covers managing site-specific dependencies and patches. For the
-> full end-to-end documentation of how Webspark syncs its root-level dependency files
-> (including how `custom-dependencies-source/` becomes `custom-dependencies/`), see the
-> "Add custom-dependencies directory (if it doesn't exist)" section of the
-> [`INSTALL-INSTRUCTIONS.md`](../INSTALL-INSTRUCTIONS.md) file.
+Use this folder for Composer packages and fixes that your site needs in
+addition to what Webspark provides. Keeping them here makes it easier to
+see what you added when you update Webspark.
 
-In order to provide better separation and management of custom dependencies and patches, we've introduced two new files:
+If a reusable module or theme needs a package, declare it in that project's
+own `composer.json` so someone installing it elsewhere knows what it needs.
 
-- `custom-dependencies/composer.json`: For managing custom dependencies
-- `custom-dependecies/patches.custom.json`: For managing Drupal patches
+## Add or remove a package
 
-## Why are we making these changes?
+Run the command you need from the repository root with DDEV running.
+Replace `vendor/package` with the Composer package name.
 
-These changes allow for better organization and separation of concerns within the project. By isolating custom dependencies and patches in separate files, it reduces the likelihood of merge conflicts when updating the upstream and provides a clearer structure for managing project-specific dependencies and patches. By following the guidelines introduced below, you'll ensure a consistent and organized approach to managing your custom dependencies and patches within your project.
+To add a package, run
 
----
-
-## Implementing the changes
-
-### Custom Dependencies
-
-1. Locate (or create) the `custom-dependencies/composer.json` file in the project.
-2. Remove all custom dependencies out of the root `composer.json` file, and move them into `custom-dependencies/composer.json`.
-3. Add, update, or remove custom dependencies from the "require" section of the `custom-dependencies/composer.json` file as needed.
-
-### Custom Patches
-
-1. Locate (or create) the `custom-dependencies/patches.custom.json` file in the project.
-2. Remove all custom patches out of the root `composer.json` file, and move them into `custom-dependencies/patches.custom.json`.
-3. Add, update, or remove patches in the `custom-dependencies/patches.custom.json` file as needed.
-
-Example of what the patches.custom.json file contents would look like with a single patch:
-
+```sh
+ddev composer custom-require vendor/package
 ```
+
+Before removing a Drupal module's files, uninstall the module in Drupal
+and review any data Drupal says it will delete. Then remove the package.
+
+```sh
+ddev composer custom-remove vendor/package
+```
+
+Check the change in [composer.json](composer.json), then follow
+[Apply and review changes](#apply-and-review-changes).
+
+## Add a patch
+
+A patch changes a package's code when Composer installs it. Check that
+the fix applies to the version your site uses.
+
+Add an entry to [patches.custom.json](patches.custom.json). Keep any
+existing entries. Replace the example values with the package name, a
+short explanation of the fix and a link to the patch you reviewed.
+
+```json
 {
-  "drupal/image_widget_crop": {
-    "#2865396: Provide option to apply default crop if user doesn't select any": "https://www.drupal.org/files/issues/2022-06-23/2865396-67.patch"
+  "vendor/package": {
+    "Fix the missing label on the edit form": "https://example.org/fix-label.patch"
   }
 }
 ```
 
-## Managing Dependencies and Patches Moving Forward
+## Apply and review changes
 
-To manage your custom dependencies and patches moving forward, follow these steps:
-
-### Custom Dependencies
-
-1. Make changes to the `custom-dependencies/composer.json` file as needed.
-2. Run `composer update` to apply the changes to your project.
-
-### Custom Patches
-
-1. Make changes to the `custom-dependencies/patches.custom.json` file as needed.
-2. Run `composer update` to apply the patches to your project.
-
----
-
-## Custom Require Composer Command
-
-In order to simplify the process of adding custom dependencies and to maintain the separation between the upstream and custom dependencies, we've introduced a new Composer command called `custom-require`. This command adds the specified package to the `custom-dependencies/composer.json` file and updates the dependencies in the `custom-dependencies` directory.
-
-### Why is this needed?
-
-The `custom-require` command ensures that users can easily add custom dependencies without directly modifying the root `composer.json` file. It reduces the chances of merge conflicts and provides a seamless experience for managing custom dependencies.
-
-### How to use it?
-
-To add a new dependency, run the following commands from the project root:
+A full Composer update can change unrelated packages. Start with a clean
+working tree so you can identify everything the update changed.
 
 ```sh
-composer custom-require <package>
-composer update
+ddev composer update
+git status --short
+git diff -- custom-dependencies composer.json composer.lock composer.patches.json
 ```
 
-## Custom Remove Composer Command
-
-Similar to the `custom-require` command to add dependencies, we have also added a `custom-remove` command to remove those dependencies.
-
-### How to use it?
-
-To remove a dependency from your `custom-dependencies/composer.json` file, run the following commands from the project root:
-
-```sh
-composer custom-remove <package>
-composer update
-```
-
----
-
-## FAQS
-
-### What if I don't want to use the `custom-require` or `custom-remove` commands?
-
-The standard `composer require` and `composer remove` commands will still work, however we HIGHLY recommend that you try not to use them. In a future update, we may need to edit the root `composer.json` file, which puts you in danger of a nasty merge conflict.
+Check the versions in the lockfile. If you added a patch, look for it in
+Composer's output and reproduce the original issue to confirm the fix.
+Review any unexpected changes before committing.

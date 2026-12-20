@@ -1,8 +1,11 @@
 # Developing Layout Builder Clipboard
 
-Run the commands below from the Webspark Toolkit repository root with
-DDEV running. The sandbox includes Paragraphs and Entity Reference
-Revisions, which the tests use to check content nested inside a block.
+Start by [copying a block](README.md#copy-and-paste-a-block) as an editor.
+That gives you a way to check the same behavior after a code change.
+
+Run commands from the Webspark Toolkit repository root with DDEV running.
+The tests use Paragraphs and Entity Reference Revisions to check content
+nested inside a block. Both are available in the sandbox.
 
 ## Run the tests
 
@@ -17,7 +20,10 @@ ddev exec env SIMPLETEST_DB=mysql://db:db@db/db \
 Use absolute paths inside the container so PHPUnit can find the configuration
 when it starts a separate process for a kernel test.
 
-Check PHP coding standards separately from JavaScript formatting.
+## Check code style
+
+Limit the PHP check to PHP files. Otherwise, the coding standards tool
+can flag valid JavaScript as a PHP error.
 
 ```sh
 ddev exec vendor/bin/phpcs \
@@ -26,7 +32,16 @@ ddev exec vendor/bin/phpcs \
   packages/modules/layout_builder_clipboard/
 ```
 
+Check JavaScript and CSS formatting from the repository root.
+
+```sh
+npx prettier --check packages/modules/layout_builder_clipboard/js/actions.js \
+  packages/modules/layout_builder_clipboard/css/actions.css
+```
+
 ## Test a block type
+
+### Check whether the menu should offer Copy block
 
 After updating Webspark, run this read-only check.
 
@@ -39,16 +54,20 @@ ddev drush php:script \
 draft blocks. The check doesn't open a browser, check a real editor's
 permissions or copy populated fields.
 
+### Try it in Layout Builder
+
 1. As an editor, add a block and fill in its optional fields. For Text
    Content, try once with a tooltip and once without one.
-2. Copy the draft before saving the layout. Paste twice, including once
-   on another page. Save both layouts and reload them.
-3. Edit the tooltip on one copy. Save and reload. The other copy and the
-   original should still show the first value.
-4. Repeat with a saved block. Discard the destination changes and confirm
-   that the new paste disappears.
-5. Try a region that disallows this block. The layout should stay unchanged.
-   Check that a second editor can't paste from the first editor's clipboard.
+2. Copy the block before saving the layout. Paste it on the same page
+   and on another page. Save both layouts and reload them.
+3. Change one copy's text or tooltip. Save and reload. The original and
+   the second copy should still have their previous values.
+4. Copy a saved block. Paste it on another page and discard the layout
+   changes. The new copy should disappear.
+
+Also try pasting in a region that disallows the block. The layout should
+stay unchanged. Sign in as a second editor in a separate browser session
+and check that they can't paste from the first editor's clipboard.
 
 ## How copying works
 

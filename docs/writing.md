@@ -7,43 +7,35 @@ minutes to walk them through it. Start with the task they came to finish.
 
 | Reader's question | Where to answer it |
 | --- | --- |
-| What did you build and why? | [Project README](../README.md) |
+| What is Webspark Toolkit? | [Root README](../README.md) |
+| What kinds of packages can I use? | [Package guide](../packages/) |
+| Which projects are available? | The category README, such as [Drupal modules](../packages/modules/) |
 | Can I use this on my site? | The package README |
 | How do I run the local site? | [Sandbox guide](../sandbox/) |
 | How do I test or change the code? | A developer guide inside the package |
 
-Keep the instructions someone needs after downloading a package inside
-that package. Link to the instructions from the project README.
+## When you add a project
 
-## Explain what the feature does first
+Write the instructions in the project's folder so they travel with it.
+Add one entry to its category page. Update the package guide only if
+you're introducing a category. The root README can stay the same.
 
-Start with what someone can do and the result they should expect.
-For example, write “You can edit each copy without changing the original.”
-Save details about how Drupal stores the copies for the developer guide.
+## Write for the person doing the work
 
-Use the words people see on screen. If readers call something a component
-and Drupal calls it a block, explain the connection once. Then use the
-button labels **Copy block** and **Paste block** in the steps.
+Use **I** when explaining why you built something. Use **you** when
+explaining what someone can do with it.
 
-## Use your own voice
+> I kept rebuilding the same layout on different pages. I wanted to
+> reuse the design and still be able to edit each page separately.
 
-Use **I** when explaining a decision you made. Use **you** for something
-the reader can do. Start a step with the action when the subject is clear.
+Give readers something they can try and a way to tell whether it worked.
 
-For example, here's how I'd explain the clipboard to an editor.
+> Paste a Quote block on another page and change the speaker's name.
+> The original page should still show the first speaker's name.
 
-> I wanted to reuse the design of a block across several pages and still
-> be able to change the content on each page.
-
-Then show the result the editor can check.
-
-> Paste a Quote block on another page and change the attribution. The
-> original page should still show the first attribution.
-
-Keep technical names when they help someone find a setting or understand
-an error. Explain unfamiliar terms the first time you use them. An editor
-needs to know where to find the pencil menu. A developer fixing that menu
-may also need to know that Drupal calls these actions contextual links.
+An editor needs to know where to find **Copy block** in the pencil menu.
+A developer working on that menu may also need to know that Drupal calls
+those actions *contextual links*. Put that detail in the developer guide.
 
 ## Organize a package README
 

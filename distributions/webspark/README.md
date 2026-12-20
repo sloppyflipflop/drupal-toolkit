@@ -1,29 +1,25 @@
-# Stock Webspark
+# Webspark
 
-The profile name is in [profile](profile). The [root Composer project](../../composer.json)
-requires ASU's Webspark package. Its [lockfile](../../composer.lock) pins the
-installed version. The sandbox reads the profile name during setup and
-verification. The upstream profile and bundled Renovation theme remain
-Composer-managed. Keep the root files in place for Webspark's sync scripts.
+Webspark is Arizona State University's Drupal distribution. It includes the themes, modules and configurations used to build and maintain ASU websites.
 
-## Export the project starter
+I use Webspark as a starting point for developing and testing my own Drupal projects.
 
-After committing, run from the root in a clean checkout.
+## Getting started
 
-```sh
+If you're interested in running Webspark locally to develop or test a project, see the [sandbox documentation](../../sandbox/).
+
+## Creating a separate project
+
+You can export the files needed to start a separate Webspark project without including the sandbox or custom packages developed for Webspark Toolkit.
+
+From the root of this repository, run the following command.
+
+```bash
 bash distributions/webspark/export > webspark-starter.zip
-unzip -t webspark-starter.zip
 ```
 
-The ZIP contains the [listed build inputs](starter-files) from HEAD. Review
-that list and the dependency files before sharing. It excludes DDEV, local
-settings, databases, Toolkit modules and themes. It is a source starter
-requiring Composer and network access. It has no installed Drupal files.
-The starter retains the Toolkit Composer project name and development
-dependencies. For a separate project, assign a distinct name and refresh
-the lock metadata before release.
+The ZIP contains the project files from your latest commit. It does not include your database, site content or local environment settings.
 
-Extract into a new location, initialize Git, run `composer install` and
-`npm ci`, and configure the server to serve `docroot/`. Use the Webspark
-installer with a new database. Review upstream requirements and licenses
-before distribution. Verify a clean installation before publishing.
+## Resources
+
+- [Webspark source code](https://github.com/ASUWebPlatforms/webspark)
