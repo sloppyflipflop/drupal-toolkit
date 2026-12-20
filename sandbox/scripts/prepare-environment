@@ -1,0 +1,59 @@
+# Sourced from setup after validating the distribution and project.
+# Keep the new working directory for the shared database and install checks.
+project=$distribution
+base=sandbox/environments
+target="$base/$distribution"
+template="sandbox/templates/$distribution"
+command -v ddev >/dev/null || fail "Install DDEV before starting a sandbox."
+[[ ! -L "$base" && ! -L "$target" ]] || fail "Expected local environment directories."
+# Stop before starting anything if the name belongs to another checkout.
+command -v python3 >/dev/null || fail "Named setup requires Python 3."
+unset DDEV_APPROOT DDEV_PROJECT DDEV_SITENAME DDEV_PROJECT_STATUS DDEV_DOCROOT DDEV_PRIMARY_URL
+ddev list -j | python3 -c '
+import json, os, sys
+name, target = sys.argv[1:]
+projects = json.load(sys.stdin)["raw"]
+if not isinstance(projects, list):
+    sys.exit("Cannot read the DDEV project list.")
+for project in projects:
+    if project["name"] == name:
+        root = project.get("approot") or project.get("app_root")
+        if not root or os.path.realpath(os.path.expanduser(root)) != os.path.realpath(target):
+            sys.exit("Project name already registered elsewhere: " + name)
+' "$project" "$target" || fail "Check ddev list before continuing."
+mkdir -p "$base"
+
+if [[ ! -e "$target" ]]; then
+  # Build the starter separately so a failed export leaves no partial project.
+  stage=$(mktemp -d "$base/.prepare.XXXXXXXX")
+  trap 'rm -rf "$stage"' EXIT
+  bash "distributions/$distribution/export" > "$stage/starter.zip"
+  unzip -q "$stage/starter.zip" -d "$stage"
+  site="$stage/$distribution-starter"
+  [[ -f "$site/composer.lock" && -f "$site/package-lock.json" ]] || fail "Missing starter lockfiles."
+  mkdir -p "$site/.ddev" "$site/docroot/modules/custom"
+  cp "$template/"*.yaml "$site/.ddev/"
+  git rev-parse HEAD > "$site/.starter-revision"
+  [[ ! -e "$target" ]] || fail "Another environment was created during setup."
+  mv "$site" "$target"
+  rm -rf "$stage"
+  trap - EXIT
+fi
+
+[[ -f "$target/.starter-revision" && -f "$target/composer.json" &&
+   -f "$target/.ddev/docker-compose.packages.yaml" ]] ||
+  fail "Unrecognized environment at $target. Leaving it unchanged."
+grep -Fxq "name: $project" "$target/.ddev/config.yaml" ||
+  fail "Unexpected DDEV project name. Check $target/.ddev/config.yaml."
+cd "$target"
+ddev start
+# A nested project can resolve to the parent until DDEV registers it.
+[[ $(ddev exec printenv DDEV_SITENAME) == "$project" ]] ||
+  fail "Expected $project. Check ddev list before continuing."
+[[ $(ddev exec cat /var/www/html/.starter-revision) == "$(cat .starter-revision)" ]] ||
+  fail "DDEV mounted a different checkout."
+for module in "${mounted_modules[@]}"; do
+  ddev exec test -f "/var/www/html/docroot/modules/custom/$module/$module.info.yml" ||
+    fail "Missing module mount: $module"
+done
+[[ -f composer.lock && -f package-lock.json ]] || fail "Missing local lockfiles."

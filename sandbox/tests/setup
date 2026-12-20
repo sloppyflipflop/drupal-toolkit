@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Run the DDEV host command in a disposable checkout with a fake DDEV.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git clone -q --no-hardlinks . "$tmp/toolkit"
+# Include the working scripts so the checks also work before committing.
+cp .ddev/commands/host/setup "$tmp/toolkit/.ddev/commands/host/"
+cp -R sandbox/scripts sandbox/templates "$tmp/toolkit/sandbox/"
+mkdir "$tmp/bin"
+cat > "$tmp/bin/ddev" <<'DDEV'
+#!/usr/bin/env bash
+set -eu
+echo "$*" >> "$LOG"
+if [[ "$*" == 'list -j' ]]; then
+  printf '{"raw":[{"name":"webspark","approot":"%s"}]}\n' "${OTHER:-$ROOT/sandbox/environments/webspark}"
+  exit 0
+fi
+[[ "$PWD" == "$EXPECTED" ]] || exit 1
+case "$*" in
+  start) ;;
+  'exec printenv DDEV_SITENAME') echo "${NAME:-webspark}" ;;
+  'exec cat /var/www/html/.starter-revision') cat .starter-revision ;;
+  'exec test -f '*)
+    name=$(basename "$4" .info.yml)
+    case "$name" in
+      layout_builder_clipboard) src=packages/modules ;;
+      playground_isolation) src=sandbox/modules ;;
+      *) exit 1 ;;
+    esac
+    test -f "../../../$src/$name/$name.info.yml"
+    grep -Fq "../../../$src/$name:${4%/*}:ro" .ddev/docker-compose.packages.yaml
+    ;;
+  mysql*) echo "${COUNT:-367}" ;;
+  'drush status --field=bootstrap') echo Successful ;;
+  'drush status --field=install-profile') echo webspark ;;
+  'drush pm:list '*) echo playground_isolation ;;
+  'composer install --no-interaction'|'exec npm ci'|'drush site:install webspark '*|\
+  'drush pm:enable playground_isolation -y'|'drush pm:uninstall '*|'drush cr') ;;
+  *) exit 1 ;;
+esac
+DDEV
+chmod +x "$tmp/bin/ddev"
+cd "$tmp/toolkit"
+export PATH="$tmp/bin:$PATH" LOG="$tmp/calls" ROOT="$PWD"
+export DDEV_APPROOT="$PWD" DDEV_PROJECT=drupal-toolkit DDEV_PROJECT_STATUS=running
+export EXPECTED="$ROOT/sandbox/environments/webspark"
+setup_site() {
+  : > "$LOG"
+  bash .ddev/commands/host/setup "$@" > "$tmp/out" 2>&1 || return 1
+}
+reject_setup() {
+  if setup_site "$@"; then echo "Unexpected success: $*"; exit 1; fi
+  if grep -Eq '^mysql|^composer|^drush' "$LOG"; then exit 1; fi
+}
+reject_setup ../invalid
+reject_setup webspark extra
+OTHER=/another/site reject_setup webspark
+test ! -e "$EXPECTED"
+COUNT=0 setup_site webspark || { cat "$tmp/out"; exit 1; }
+grep -q '^drush site:install webspark ' "$LOG"
+grep -q '^drush pm:uninstall ' "$LOG"
+cmp composer.lock "$EXPECTED/composer.lock"
+cmp sandbox/templates/webspark/config.packages.yaml "$EXPECTED/.ddev/config.packages.yaml"
+grep -Fxq '  - sites/default/files' "$EXPECTED/.ddev/config.packages.yaml"
+grep -Fxq '  - modules/custom' "$EXPECTED/.ddev/config.packages.yaml"
+echo local > "$EXPECTED/local-file"
+setup_site webspark || { cat "$tmp/out"; exit 1; }
+grep -q 'Checking only' "$tmp/out"
+if grep -Eq 'site:install|^composer|pm:uninstall|pm:enable' "$LOG"; then exit 1; fi
+test "$(cat "$EXPECTED/local-file")" = local
+NAME=drupal-toolkit reject_setup webspark
+mv "$EXPECTED/.starter-revision" "$EXPECTED/old-marker"
+reject_setup webspark
+EXPECTED="$ROOT" setup_site || { cat "$tmp/out"; exit 1; }
+grep -q 'Checking only' "$tmp/out"
+echo "Sandbox setup checks passed."

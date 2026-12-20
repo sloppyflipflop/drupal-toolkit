@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 ## Description: Set up the Drupal Toolkit sandbox or check an existing site
-## Usage: setup
+## Usage: setup [distribution]
 ## Example: ddev setup
 
 set -euo pipefail
@@ -10,11 +10,16 @@ fail() {
   exit 1
 }
 
-[[ $# == 0 ]] || fail "Run ddev setup without arguments."
+[[ $# -le 1 ]] || fail "Usage: ddev setup [distribution]"
 [[ ${DDEV_PROJECT:-} == drupal-toolkit ]] || fail "Expected the drupal-toolkit DDEV project."
 cd "${DDEV_APPROOT:?Run this through DDEV}"
 
-distribution=$(cat sandbox/distribution)
+target=
+if [[ $# == 1 ]]; then
+  distribution=$1
+else
+  distribution=$(cat sandbox/distribution)
+fi
 case "$distribution" in
   webspark)
     site_label=Webspark
@@ -25,7 +30,9 @@ esac
 profile=$(cat "distributions/$distribution/profile")
 check_requirements
 
-if [[ ${DDEV_PROJECT_STATUS:-} != running ]]; then
+if [[ $# == 1 ]]; then
+  source sandbox/scripts/prepare-environment
+elif [[ ${DDEV_PROJECT_STATUS:-} != running ]]; then
   ddev start
 fi
 
@@ -41,7 +48,11 @@ check_site() {
   [[ $(ddev drush status --field=bootstrap) == Successful ]] || fail "Drupal bootstrap failed."
   [[ $(ddev drush status --field=install-profile) == "$profile" ]] || fail "Expected the $site_label profile."
   check_modules
-  echo "Drupal Toolkit sandbox is ready. Run ddev launch to open it."
+  if [[ -n ${target:-} ]]; then
+    echo "Sandbox ready. Open it with (cd $target && ddev launch)."
+  else
+    echo "Drupal Toolkit sandbox is ready. Run ddev launch to open it."
+  fi
 }
 
 tables=$(table_count)

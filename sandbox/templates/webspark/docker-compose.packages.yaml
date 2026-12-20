@@ -1,0 +1,5 @@
+services:
+  web:
+    volumes:
+      - "${DDEV_APPROOT}/../../../packages/modules/layout_builder_clipboard:/var/www/html/docroot/modules/custom/layout_builder_clipboard:ro"
+      - "${DDEV_APPROOT}/../../../sandbox/modules/playground_isolation:/var/www/html/docroot/modules/custom/playground_isolation:ro"

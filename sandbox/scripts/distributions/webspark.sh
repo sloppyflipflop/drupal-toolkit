@@ -1,6 +1,8 @@
 # Sourced by sandbox/scripts/setup after checking the project and distribution.
 # Keep local changes here so the exported Webspark starter stays independent.
 
+mounted_modules=(layout_builder_clipboard playground_isolation)
+
 disabled=(
   asusf_installer_forms acquia_purge purge_drush purge_processor_cron
   purge_processor_lateruntime purge_queuer_coretags purge_ui purge

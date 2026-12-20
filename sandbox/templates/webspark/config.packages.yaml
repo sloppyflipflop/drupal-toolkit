@@ -1,0 +1,5 @@
+# Keep Drupal's default uploads first. DDEV bind-mounts these paths when
+# Mutagen is active, so it won't scan across the read-only module mounts.
+upload_dirs:
+  - sites/default/files
+  - modules/custom

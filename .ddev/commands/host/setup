@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 ## Description: Set up the Drupal Toolkit sandbox or check an existing site
-## Usage: setup
-## Example: ddev setup
+## Usage: setup [distribution]
+## Example: ddev setup webspark
 
 set -euo pipefail
 cd "${DDEV_APPROOT:?Run this through DDEV}"

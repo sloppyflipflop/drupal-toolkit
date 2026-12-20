@@ -43,3 +43,6 @@
 
 # Drupal automated testing artifacts
 /docroot/sites/simpletest/
+
+# Local sandbox installations
+/sandbox/environments/
