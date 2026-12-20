@@ -1,82 +1,89 @@
 # Drupal Toolkit sandbox
 
-I use the sandbox to develop and test modules, themes and other Drupal
-projects on my computer before making changes to a live site.
+I use the sandbox to see how the projects I develop look and work within Drupal. It gives me a place to try out new ideas, test functionality and make adjustments as I go.
 
-If you're working on a module or theme, see
-[Adding a package to the sandbox](../docs/development/adding-a-package.md).
+The sandbox supports multiple independent Drupal installations, allowing me to test modules, themes and distributions in different environments.
 
-## Local setup
+## Getting started
 
-You'll need Git, DDEV and a running Docker provider. The folder containing
-`composer.json` and `.ddev/` is the repository root. Run the commands
-below from there.
+You'll need Git, DDEV and a running Docker provider. To set up a separate
+site, you'll also need Python 3 and unzip.
 
-### First time setting up the site
-
-If you haven't downloaded the project yet, open a terminal and run
+If you haven't downloaded the toolkit yet, run these commands.
 
 ```sh
 git clone https://github.com/sloppyflipflop/drupal-toolkit.git
 cd drupal-toolkit
 ```
 
-This checkout uses the DDEV project name `drupal-toolkit` and the default
-MariaDB database `db`. If another checkout already uses that project name,
-resolve the conflict before starting setup.
+## Choose a site
 
-Check the [distribution setting](distribution) to see which distribution
-the sandbox uses. Read the [setup notes for that distribution](distributions/)
-before you start. Changing the setting won't convert an existing site.
+Run setup from the repository root. That's the folder you just opened.
 
-**Before confirming an installation**, stop if Drush proposes dropping
-existing tables or removing modules you didn't expect.
+| I want to… | Command |
+| --- | --- |
+| See which sites are already registered | `ddev list` |
+| Set up or check the original site | `ddev setup` |
+| Set up or check a separate site | `ddev setup <distribution>` |
+
+Replace `<distribution>` with the name in the [setup notes](distributions/).
+Check that another project on your computer isn't using that name.
+
+The original site uses the [distribution setting](distribution). Changing
+that file won't convert an existing site. A separate site starts with a
+copy of the starter from your latest commit. Running setup again keeps
+that copy and any local changes.
+
+**Before confirming an installation**, check which site and database
+you're using. If Drush asks to drop tables, continue only after verifying
+the target database is empty. Review any module removals against the
+setup notes for your distribution.
+
+## Start and stop a site
+
+Once setup is complete, use these commands from the repository root.
+
+| Action | Original site | Separate site |
+| --- | --- | --- |
+| Start | `ddev start` | `ddev start <distribution>` |
+| Stop | `ddev stop` | `ddev stop <distribution>` |
+
+Starting a site leaves your terminal in the same folder. Before running
+Drush, Composer or `ddev launch`, open the folder for the site you want
+to work on.
+
+- **Original site** — Stay in the repository root.
+- **Separate site** — Open `sandbox/environments/<distribution>/`.
+
+Run `ddev drush status` and check the site URI and install profile.
+Then run `ddev launch` to open the site. For an administrator login,
+run `ddev drush uli --no-browser` and open the one-time link privately.
+
+## Troubleshooting
+
+### Setup stopped partway through
+
+If the database contains tables, setup checks the site and skips
+installation. Run `ddev drush status` and `ddev drush pm:list --status=enabled`
+from the site's folder to see what finished. Review the
+[setup notes](distributions/) before resuming.
+
+If you have an existing database in a fresh checkout, start the site
+and run `ddev composer install` and `ddev exec npm ci` from its folder
+to restore missing dependencies.
+
+### Drupal can't find a module or theme
+
+For the original site, follow the [package guide](../docs/development/adding-a-package.md).
+Check that the links point to the same files on your computer and in DDEV.
 
 ```sh
-ddev setup
-```
-
-- **Empty database.** Setup installs the dependencies and the selected
-  distribution, then applies its local settings.
-- **Existing database.** Setup checks the site and skips installation.
-  If you have a fresh checkout with an existing database, run
-  `ddev start`, `ddev composer install` and `ddev exec npm ci` before
-  running setup if the dependencies are missing.
-
-When setup finishes, run `ddev launch` to open the sandbox.
-
-### Open an existing sandbox
-
-```sh
-ddev start
-ddev launch
-```
-
-To sign in as an administrator, run `ddev drush uli --no-browser`.
-Open the one-time link privately. Keep it out of screenshots and issue reports.
-
-## Check the site
-
-```sh
-ddev drush status
 bash sandbox/scripts/check-links
 ddev exec bash sandbox/scripts/check-links
 ```
 
-Look for a connected database, a successful Drupal bootstrap and the
-expected install profile for your distribution. The link checks should
-show the same paths on your computer and inside DDEV.
+For a separate site, check the distribution's setup notes to see which
+packages it shares. Run `ddev setup <distribution>` from the repository
+root to verify the configured module mounts on an installed site.
 
-### Setup stopped partway through
-
-Once the database contains tables, setup switches to verification only.
-Run `ddev drush status` and `ddev drush pm:list --status=enabled` to see
-what finished. Review the [setup steps](scripts/setup) and your
-[distribution’s setup notes](distributions/) before resuming.
-Keep the existing database while you investigate.
-
-### Drupal can't find a module or theme
-
-Check the two link results above. A missing link can prevent Drupal from
-seeing files under `packages/`. After fixing the link, run `ddev drush cr`
-and check **Extend** for modules or **Appearance** for themes.
+For sync issues with shared modules, see [Sandbox troubleshooting](troubleshooting.md).
