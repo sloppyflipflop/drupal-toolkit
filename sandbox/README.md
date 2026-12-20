@@ -1,10 +1,10 @@
-# Webspark sandbox
+# Drupal Toolkit sandbox
 
-I use the sandbox to try changes on my computer before using them on a
-live site. It runs Webspark with the Renovation theme.
+I use the sandbox to develop and test modules, themes and other Drupal
+projects on my computer before making changes to a live site.
 
-If you already have a site and just want to install a module, follow
-the instructions in the [module catalog](../packages/modules/).
+If you're working on a module or theme, see
+[Adding a package to the sandbox](../docs/development/adding-a-package.md).
 
 ## Local setup
 
@@ -25,23 +25,25 @@ This checkout uses the DDEV project name `drupal-toolkit` and the default
 MariaDB database `db`. If another checkout already uses that project name,
 resolve the conflict before starting setup.
 
+Check the [distribution setting](distribution) to see which distribution
+the sandbox uses. Read the [setup notes for that distribution](distributions/)
+before you start. Changing the setting won't convert an existing site.
+
 **Before confirming an installation**, stop if Drush proposes dropping
-existing tables. When reviewing module removal, expect the SiteFactory
-installer and Purge modules. Cancel if unrelated modules appear.
+existing tables or removing modules you didn't expect.
 
 ```sh
 ddev setup
 ```
 
-- **Empty database.** Setup installs the dependencies and Webspark. It
-  enables [Playground Isolation](modules/playground_isolation/) to block
-  ASU sign-in routes locally. CAS stays installed.
+- **Empty database.** Setup installs the dependencies and the selected
+  distribution, then applies its local settings.
 - **Existing database.** Setup checks the site and skips installation.
   If you have a fresh checkout with an existing database, run
   `ddev start`, `ddev composer install` and `ddev exec npm ci` before
   running setup if the dependencies are missing.
 
-When setup reports **Webspark is ready**, run `ddev launch`.
+When setup finishes, run `ddev launch` to open the sandbox.
 
 ### Open an existing sandbox
 
@@ -62,14 +64,15 @@ ddev exec bash sandbox/scripts/check-links
 ```
 
 Look for a connected database, a successful Drupal bootstrap and the
-`webspark` install profile. The link checks should show the same paths
-on your computer and inside DDEV.
+expected install profile for your distribution. The link checks should
+show the same paths on your computer and inside DDEV.
 
 ### Setup stopped partway through
 
 Once the database contains tables, setup switches to verification only.
 Run `ddev drush status` and `ddev drush pm:list --status=enabled` to see
-what finished. Check the [setup steps](scripts/setup) before resuming.
+what finished. Review the [setup steps](scripts/setup) and your
+[distribution’s setup notes](distributions/) before resuming.
 Keep the existing database while you investigate.
 
 ### Drupal can't find a module or theme

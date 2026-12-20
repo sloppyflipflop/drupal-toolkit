@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-## Description: Prepare the local Webspark sandbox or verify an existing installation
+## Description: Set up the Drupal Toolkit sandbox or check an existing site
 ## Usage: setup
 ## Example: ddev setup
 

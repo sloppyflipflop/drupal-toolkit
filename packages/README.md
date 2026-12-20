@@ -31,6 +31,6 @@ Once you've added your package, update the README for its category so others can
 
 ## Testing a package
 
-You can use the [Webspark sandbox](../sandbox/) to develop and test your package locally.
+You can use the [Drupal Toolkit sandbox](../sandbox/) to develop and test your package locally.
 
 For instructions on adding a package to the sandbox, see [Developing a package](../docs/development/adding-a-package.md).
