@@ -1,4 +1,4 @@
-name: webspark-toolkit
+name: drupal-toolkit
 type: drupal10
 docroot: docroot
 php_version: "8.3"

@@ -1,6 +1,6 @@
 # Packages
 
-This is where I keep the modules, themes and other projects I develop for Webspark.
+This is where I keep the modules, themes and other projects I develop for Drupal.
 
 Each project is kept separate so you can use it on your own site independently of the rest of this repository.
 
@@ -9,7 +9,7 @@ Each project is kept separate so you can use it on your own site independently o
 | Category            | Description                                       |
 | ------------------- | ------------------------------------------------- |
 | [Modules](modules/) | Additional features and functionality for Drupal. |
-| [Themes](themes/)   | Custom themes for Drupal and Webspark.            |
+| [Themes](themes/)   | Custom themes for Drupal.                         |
 
 Each project includes its own documentation with information on how to install and use it.
 

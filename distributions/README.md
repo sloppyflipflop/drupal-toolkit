@@ -1,6 +1,6 @@
 # Distributions
 
-This is where I keep the Drupal distributions I use and develop as part of Webspark Toolkit.
+This is where I keep the Drupal distributions I use and develop as part of Drupal Toolkit.
 
 Each distribution includes its own documentation with information on what it provides, how to install it and any requirements it may have.
 

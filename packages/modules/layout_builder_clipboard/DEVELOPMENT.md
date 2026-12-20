@@ -3,7 +3,7 @@
 Start by [copying a block](README.md#copy-and-paste-a-block) as an editor.
 That gives you a way to check the same behavior after a code change.
 
-Run commands from the Webspark Toolkit repository root with DDEV running.
+Run commands from the Drupal Toolkit repository root with DDEV running.
 The tests use Paragraphs and Entity Reference Revisions to check content
 nested inside a block. Both are available in the sandbox.
 

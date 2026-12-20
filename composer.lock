@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "180284138d2fc28687c2f8b71e41a9db",
+    "content-hash": "2c52451396c4822ce8e0301c9f45b934",
     "packages": [
         {
             "name": "algolia/places",

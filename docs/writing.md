@@ -1,4 +1,4 @@
-# Writing for Webspark Toolkit
+# Writing for Drupal Toolkit
 
 Write as if a coworker asked how to do something and you have a few
 minutes to walk them through it. Start with the task they came to finish.
@@ -7,7 +7,7 @@ minutes to walk them through it. Start with the task they came to finish.
 
 | Reader's question | Where to answer it |
 | --- | --- |
-| What is Webspark Toolkit? | [Root README](../README.md) |
+| What is Drupal Toolkit? | [Root README](../README.md) |
 | What kinds of packages can I use? | [Package guide](../packages/) |
 | Which projects are available? | The category README, such as [Drupal modules](../packages/modules/) |
 | Can I use this on my site? | The package README |

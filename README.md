@@ -1,15 +1,13 @@
-# Webspark Toolkit
+# Drupal Toolkit
 
-I created this project to have a space where I can explore Drupal development
-and build on some of the functionality available in ASU Webspark.
+I started this project while working with ASU Webspark. While redesigning
+pages, I found myself rebuilding the same components over and over.
+I wanted a place to try out ways to make that work easier and learn
+more about Drupal development along the way.
 
-As I continue working with Webspark, I come across things that I think could
-be improved or would be helpful to have available. This project gives me the
-opportunity to explore those ideas, develop my own solutions and share them
-with others who may find them useful.
-
-The repository also includes a local Webspark sandbox that I use to develop
-and test these projects.
+I use Drupal Toolkit to develop and test my own modules, themes and
+distributions. I keep each project separate so you can use it on your
+own site independently of the rest of this repository.
 
 ## Explore the repository
 

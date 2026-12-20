@@ -10,7 +10,7 @@ If you're interested in running Webspark locally to develop or test a project, s
 
 ## Creating a separate project
 
-You can export the files needed to start a separate Webspark project without including the sandbox or custom packages developed for Webspark Toolkit.
+You can export the files needed to start a separate Webspark project without including the sandbox or custom packages developed for Drupal Toolkit.
 
 From the root of this repository, run the following command.
 

@@ -1,6 +1,6 @@
 # Themes
 
-This is where I keep the custom Drupal themes I develop for Webspark.
+This is where I keep the custom themes I develop for Drupal.
 
 Each theme includes its own documentation with information on how to install it, customize it and any requirements it may have.
 

@@ -17,11 +17,11 @@ below from there.
 If you haven't downloaded the project yet, open a terminal and run
 
 ```sh
-git clone https://github.com/sloppyflipflop/webspark-toolkit.git
-cd webspark-toolkit
+git clone https://github.com/sloppyflipflop/drupal-toolkit.git
+cd drupal-toolkit
 ```
 
-This checkout uses the DDEV project name `webspark-toolkit` and the default
+This checkout uses the DDEV project name `drupal-toolkit` and the default
 MariaDB database `db`. If another checkout already uses that project name,
 resolve the conflict before starting setup.
 

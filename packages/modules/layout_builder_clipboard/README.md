@@ -56,7 +56,7 @@ block library, translated blocks or entire sections.
 
 ## Installation
 
-### In the Webspark Toolkit sandbox
+### In the Drupal Toolkit sandbox
 
 The sandbox already links to the module. From the repository root with
 DDEV running, enable it and refresh Drupal's cache.
@@ -70,7 +70,7 @@ ddev drush cr
 
 1. Copy the `layout_builder_clipboard` folder into your site's custom
    modules directory. If you'd prefer a ZIP, run this command from the
-   Webspark Toolkit repository root. Extract the ZIP into the destination
+   Drupal Toolkit repository root. Extract the ZIP into the destination
    site's custom modules directory.
 
    ```sh

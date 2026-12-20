@@ -1,6 +1,6 @@
 /*
  * Keep Drupal's administration toolbar above the frontend header.
- * Scoped to Webspark Toolkit.
+ * Scoped to Drupal Toolkit.
  */
 body.toolbar-fixed #toolbar-bar,
 body.toolbar-fixed #toolbar-administration .toolbar-tray {
